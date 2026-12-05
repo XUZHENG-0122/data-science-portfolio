@@ -338,7 +338,7 @@
       <h2>What the Data Reveals</h2>
       <p>
         Every chart below is generated reproducibly from our final annotated dataset (<code>【2D】</code>) via Notebook <code>【3D】</code>. Together, they trace who is speaking, what problems dominate, where conflicts cluster, and what citizens propose.
-        <br><em>Note: All counts reflect coded Xiaohongshu posts (n = 20,314) rather than official city-wide incident rates.</em>
+        <br><em>Note: All counts reflect coded Xiaohongshu posts (n = 20,314) rather than official city-wide incident rates. For multi-label charts (Figures 2 and 3), percentages are calculated out of total coded labels rather than unique posts, as a single post can contain multiple pain points or event labels.</em>
       </p>
 
       <div class="figure-grid">
@@ -347,7 +347,7 @@
           <div class="figure-body">
             <span class="figure-tag">Figure 1 · Stakeholder Divergence</span>
             <h3>Speaker Types vs. Public Stances</h3>
-            <p>General residents (12,451 records) lean heavily toward negative comments and opposing e-bikes, whereas e-bike owners (4,582 records) display mixed stances spanning neutral, supportive, and unfamiliarity with enforcement rules. Because automated stance micro-F1 is 0.45, these patterns are interpreted as exploratory.</p>
+            <p>General residents (12,451 records) lean heavily toward negative comments and opposing e-bikes, whereas e-bike owners (4,582 records) display mixed stances spanning neutral, supportive, and unfamiliarity with enforcement rules. <strong>Reliability note:</strong> Micro-F1 measures overall classification accuracy across all predictions (balancing precision and recall on a 0–1 scale); a score of 0.45 indicates moderate classification error—especially on short, ironic, or Cantonese comments—so these stance patterns should be interpreted as exploratory rather than definitive., these patterns are interpreted as exploratory.</p>
           </div>
         </article>
 
