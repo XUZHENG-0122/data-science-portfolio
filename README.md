@@ -54,5 +54,5 @@ pip install -r requirements.txt
 
 # 3. Launch Jupyter Lab and run Notebook 3D
 jupyter lab
-'''
+```
 Open 【3】ipynb documents/【3D】Data visualization, description and assessment.ipynb and select Kernel → Restart & Run All. All figures will be freshly generated in 【3】ipynb documents/figures/.
