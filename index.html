@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XU ZHENG — Data Science Portfolio</title>
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --text: #1c2421;
+      --muted: #5a6560;
+      --accent: #0f6b56;
+      --accent-soft: #e6f2ef;
+      --border: #e2e0d8;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #121715;
+      --surface: #1b221f;
+      --text: #eef1ef;
+      --muted: #9aa8a2;
+      --accent: #3cb395;
+      --accent-soft: #1b332d;
+      --border: #2a3531;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); font-weight: 600; }
+    nav { display: flex; align-items: center; gap: 20px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    /* Main Layout */
+    main { max-width: 1000px; margin: 0 auto; padding: 0 24px 80px; }
+    section { padding: 64px 0 16px; }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); margin-bottom: 20px; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 18px; }
+    h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    p { color: var(--muted); margin-bottom: 16px; max-width: 78ch; }
+
+    /* Hero */
+    .hero { padding-top: 72px; }
+    .quote-box {
+      border-left: 3px solid var(--accent);
+      padding: 12px 20px;
+      margin: 24px 0 28px;
+      background: var(--surface);
+      border-radius: 0 10px 10px 0;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .stat-num {
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.88rem; color: var(--muted); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 20px 0;
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    th { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Figure Cards */
+    .figure-grid { display: grid; gap: 28px; margin-top: 24px; }
+    .figure-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .figure-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .figure-body { padding: 20px 24px; }
+    .figure-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .figure-body p { margin-bottom: 0; font-size: 0.94rem; }
+
+    /* Skills & Limitation Cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card ul { padding-left: 18px; color: var(--muted); font-size: 0.93rem; }
+    .card li { margin-bottom: 8px; }
+    .status-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">XU ZHENG <span>/ Data Science · UM</span></a>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#visualizations">Visualizations</a>
+        <a href="#skills">Skills</a>
+        <a href="#repository">Repository</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme" title="Switch light/dark theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">CISC7204 · Data Science &amp; Visual Storytelling</div>
+      <h1>E-Bike Governance Pain Points and Incidents in Guangzhou</h1>
+      <p>
+        I am <strong>XU ZHENG (MC632580)</strong>, a Master's student in Data Science (Precision Medicine) at the University of Macau with an undergraduate background in Biology. As <strong>Team Coordinator &amp; Project Tracker</strong> for Class A – Team 02, I coordinated our 6-member end-to-end workflow—from social-media data collection and LLM semantic coding to human validation and reproducible visual storytelling.
+      </p>
+      <div class="quote-box">
+        <strong>Research Question:</strong> What governance pain points and incident types emerge in Guangzhou's e-bike discussions on online community platforms, how do stakeholder stances diverge, and how are these issues distributed across city districts?
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#visualizations">Explore Visualizations</a>
+        <a class="btn btn-secondary" href="https://github.com/XUZHENG-0122/data-science-portfolio" target="_blank" rel="noopener">GitHub Repository ↗</a>
+      </div>
+    </section>
+
+    <!-- Overview & Pipeline -->
+    <section id="overview">
+      <div class="eyebrow">Project Overview &amp; Pipeline</div>
+      <h2>Turning 22,127 Social Media Posts into Structured Evidence</h2>
+      <p>
+        With over 9 million daily e-bike trips in Guangzhou, e-bike governance is one of the city's most contested urban livelihood issues. We collected public discussions from Xiaohongshu (RedNote), removed duplicates and noise, applied DeepSeek LLM semantic coding across six dimensions, and validated model accuracy against human double-coding.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">22,127</div>
+          <div class="stat-label">Raw Xiaohongshu posts &amp; comments crawled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20,314</div>
+          <div class="stat-label">Clean records after de-duplication &amp; noise removal</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">584</div>
+          <div class="stat-label">Human-annotated posts for LLM accuracy validation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Structured semantic coding dimensions</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Workflow Stage</th>
+              <th>Tools &amp; Artifacts</th>
+              <th>Key Deliverable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Data Collection &amp; Cleaning</strong></td>
+              <td>Python, Pandas, OpenPyXL (<code>【3A】</code>, <code>【2A】</code>–<code>【2B】</code>)</td>
+              <td>20,314 anonymized, de-duplicated records</td>
+            </tr>
+            <tr>
+              <td><strong>2. LLM Semantic Coding</strong></td>
+              <td>DeepSeek LLM JSON-mode extraction (<code>【3B】</code>, <code>【2D】</code>)</td>
+              <td>6 core dimensions + open-exploration labels</td>
+            </tr>
+            <tr>
+              <td><strong>3. Accuracy Validation</strong></td>
+              <td>Gold-standard manual coding &amp; confusion matrices (<code>【3C】</code>)</td>
+              <td>Per-dimension Precision, Recall, and F1 evaluation</td>
+            </tr>
+            <tr>
+              <td><strong>4. Visual Storytelling</strong></td>
+              <td>Matplotlib, Sankey, Heatmaps, Word Clouds (<code>【3D】</code>)</td>
+              <td>Reproducible figures reviewed via Alberto Cairo's 5 principles</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Visualizations -->
+    <section id="visualizations">
+      <div class="eyebrow">Visualizations &amp; Key Findings</div>
+      <h2>What the Data Reveals</h2>
+      <p>
+        Every chart below is generated reproducibly from our final annotated dataset (<code>【2D】</code>) via Notebook <code>【3D】</code>. Together, they trace who is speaking, what problems dominate, where conflicts cluster, and what citizens propose.
+      </p>
+
+      <div class="figure-grid">
+        <article class="figure-card">
+          <img src="images/【Figure%201】.jpg" alt="Sankey diagram of speaker types and stances" />
+          <div class="figure-body">
+            <span class="figure-tag">Figure 1 · Stakeholder Divergence</span>
+            <h3>Speaker Types vs. Public Stances</h3>
+            <p>General residents (12,451 records) lean heavily toward negative comments and opposing e-bikes, whereas e-bike owners (4,582 records) display mixed stances spanning neutral, supportive, and unfamiliarity with enforcement rules. Because automated stance micro-F1 is 0.45, these patterns are interpreted as exploratory.</p>
+          </div>
+        </article>
+
+        <article class="figure-card">
+          <img src="images/【Figure%202】.jpg" alt="Governance pain points pie chart and word cloud" />
+          <div class="figure-body">
+            <span class="figure-tag">Figure 2 · Core Pain Points</span>
+            <h3>Top Governance Pain Points (8,856 Coded Labels)</h3>
+            <p>Competing with motor traffic ranks first (16.8%), followed closely by insufficient non-motorized infrastructure (15.9%) and sidewalk riding or parking (12.9%). The accompanying word cloud captures emerging issues such as registration friction and inconsistent enforcement.</p>
+          </div>
+        </article>
+
+        <article class="figure-card">
+          <img src="images/【Figure%203】.jpg" alt="Incidents and event outcomes pie chart and word cloud" />
+          <div class="figure-body">
+            <span class="figure-tag">Figure 3 · Incidents &amp; Outcomes</span>
+            <h3>Reported Events and Administrative Outcomes</h3>
+            <p>Across 4,506 coded event labels, impoundment or official penalties dominate at 55.1%, while traffic crashes account for 14.7%—highlighting that both physical road-space conflicts and enforcement procedures drive online debate.</p>
+          </div>
+        </article>
+
+        <article class="figure-card">
+          <img src="images/【Figure%205】.jpg" alt="Spatial distribution across Guangzhou districts" />
+          <div class="figure-body">
+            <span class="figure-tag">Figure 5 · Spatial Context</span>
+            <h3>Geographic Concentration in Urban Core &amp; Near-Central Districts</h3>
+            <p>Location mentions cluster heavily within Guangzhou's urban core and near-central belt, with recurring hotspots around metro entrances, wholesale markets, bridges, and tunnels.</p>
+          </div>
+        </article>
+
+        <article class="figure-card">
+          <img src="images/【Figure%206】.jpg" alt="District heatmap of governance pain points" />
+          <div class="figure-body">
+            <span class="figure-tag">Figure 6 · District Comparison</span>
+            <h3>Governance Pain Points Across Guangzhou Districts</h3>
+            <p>Tianhe District leads in mentions of cycling infrastructure gaps (39) and motor-lane competition (33), while Liwan and Haizhu exhibit distinct local pain-point profiles across the taxonomy.</p>
+          </div>
+        </article>
+
+        <article class="figure-card">
+          <img src="images/【Figure%207】.jpg" alt="District heatmap of incident types" />
+          <div class="figure-body">
+            <span class="figure-tag">Figure 7 · Enforcement vs. Safety</span>
+            <h3>Incident Types by District</h3>
+            <p>Penalty mentions peak in Tianhe, Baiyun, and Panyu, whereas crash and fire mentions highlight different districts—showing that high enforcement volume does not map one-to-one onto accident concentration.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills & Limitations -->
+    <section id="skills">
+      <div class="eyebrow">Capabilities &amp; Transparency</div>
+      <h2>Skills Demonstrated &amp; Study Limitations</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>Technical &amp; Coordination Skills</h3>
+          <ul>
+            <li><strong>Python &amp; Data Analysis:</strong> Pandas, NumPy, Scikit-learn, Jupyter Notebook</li>
+            <li><strong>Data Wrangling &amp; Validation:</strong> De-duplication, noise filtering, human-vs-LLM accuracy evaluation</li>
+            <li><strong>Visual Storytelling:</strong> Matplotlib, Sankey diagrams, heatmaps, Alberto Cairo's 5-point design review</li>
+            <li><strong>Project Leadership:</strong> Team coordination, milestone tracking, GitHub &amp; reproducible documentation</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Limitations &amp; Responsible Sharing</h3>
+          <ul>
+            <li><strong>Platform Bias:</strong> Findings reflect discussions on a single social media platform (Xiaohongshu) and do not represent official city-wide incident rates or the full resident population.</li>
+            <li><strong>NLP Constraints:</strong> Short, ironic, and Cantonese comments limit automated stance classification accuracy (micro-F1 = 0.45).</li>
+            <li><strong>Privacy &amp; Ethics:</strong> All datasets are anonymized; no passwords, cookies, or paid API keys are exposed in the repository.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repository & Status -->
+    <section id="repository">
+      <div class="eyebrow">Reproducibility</div>
+      <div class="card">
+        <span class="status-pill">Status: Completed · CISC7204 Autumn 2026</span>
+        <h2>Public &amp; Reproducible Archive</h2>
+        <p>
+          All cleaned datasets, Jupyter notebooks (<code>【3A】</code>–<code>【3D】</code>), <code>requirements.txt</code>, and step-by-step reproduction instructions are publicly available in my GitHub repository.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/XUZHENG-0122/data-science-portfolio" target="_blank" rel="noopener">View Full Code &amp; README on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 XU ZHENG (MC632580) · Master of Science in Data Science (Precision Medicine), University of Macau
+  </footer>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    btn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      btn.textContent = isDark ? '🌙' : '☀️';
+    });
+  </script>
+</body>
+</html>
